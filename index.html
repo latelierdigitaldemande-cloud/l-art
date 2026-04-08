@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Artisanale Draria - Fast Food & Pizza Italienne</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Outfit', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        .animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+        .animate-slide-in-up { animation: slideInUp 0.4s ease-out forwards; }
+
+        .hover-lift { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-8px) scale(1.01); }
+        .hover-lift:active { transform: scale(0.98); }
+
+        .active-scale { transition: transform 0.1s ease; }
+        .active-scale:active { transform: scale(0.95); }
+
+        .modal-backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 min-h-screen pb-32">
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-stone-950 text-white pt-12 pb-16 px-6 md:px-12 lg:px-24">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-orange-600/10 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4"></div>
+            <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-stone-800/20 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/4"></div>
+        </div>
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            <div class="max-w-2xl animate-fade-in-up">
+                <div class="mb-6">
+                    <div class="w-20 h-20 md:w-24 md:h-24 rounded-[2rem] bg-orange-600 p-1 shadow-2xl shadow-orange-600/20 overflow-hidden">
+                        <img src="https://picsum.photos/seed/restaurant-logo/200/200" alt="Logo L'Artisanale" class="w-full h-full object-cover rounded-[1.8rem]">
+                    </div>
+                </div>
+                <h1 class="font-display text-5xl md:text-7xl font-black leading-[0.9] mb-4 tracking-tighter uppercase">L'ART <br /><span class="text-orange-600">ISANALE</span></h1>
+                <p class="text-stone-400 text-lg md:text-xl font-medium leading-relaxed">Fast Food & Pizza italienne</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Cards -->
+    <section class="max-w-7xl mx-auto px-6 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <button onclick="openMenuModal()" class="lg:col-span-2 flex flex-col justify-between p-8 bg-white rounded-[2.5rem] shadow-2xl border border-stone-100 group transition-all text-left min-h-[240px] hover-lift">
+                <div class="flex justify-between items-start">
+                    <div class="p-5 rounded-3xl bg-orange-600 text-white group-hover:scale-110 transition-transform shadow-xl shadow-orange-600/20"><i data-lucide="book-open" size="32"></i></div>
+                    <div class="bg-stone-100 px-4 py-2 rounded-full"><span class="text-[10px] font-black text-stone-400 uppercase tracking-widest">Disponible</span></div>
+                </div>
+                <div>
+                    <h3 class="font-display font-black text-stone-900 text-3xl tracking-tighter mb-2">MENU COMPLET</h3>
+                    <p class="text-stone-400 font-medium text-sm">Découvrez nos pizzas, burgers, naans et tacos artisanaux.</p>
+                </div>
+            </button>
+
+            <a href="https://wa.me/213782777560" target="_blank" class="flex flex-col justify-between p-8 bg-stone-900 text-white rounded-[2.5rem] shadow-2xl group transition-all text-left min-h-[240px] hover-lift">
+                <div class="p-5 rounded-3xl bg-green-500 text-white group-hover:scale-110 transition-transform shadow-xl shadow-green-500/20 w-fit"><i data-lucide="shopping-bag" size="32"></i></div>
+                <div>
+                    <h3 class="font-display font-black text-2xl tracking-tighter mb-2 uppercase">Commander</h3>
+                    <p class="text-stone-500 font-medium text-sm">Passez votre commande directement via WhatsApp.</p>
+                </div>
+            </a>
+
+            <a href="https://maps.google.com?q=Route+de+Chwayin+Draria" target="_blank" class="flex flex-col justify-between p-8 bg-white rounded-[2.5rem] shadow-2xl border border-stone-100 group transition-all text-left min-h-[240px] hover-lift">
+                <div class="p-5 rounded-3xl bg-yellow-500 text-white group-hover:scale-110 transition-transform shadow-xl shadow-yellow-500/20 w-fit"><i data-lucide="star" size="32"></i></div>
+                <div>
+                    <h3 class="font-display font-black text-stone-900 text-2xl tracking-tighter mb-2 uppercase">Avis Google</h3>
+                    <p class="text-stone-400 font-medium text-sm">Notez-nous 5 étoiles sur Google Maps.</p>
+                </div>
+            </a>
+
+            <a href="https://maps.google.com?q=Route+de+Chwayin+Draria" target="_blank" class="flex flex-col justify-between p-8 bg-white rounded-[2.5rem] shadow-2xl border border-stone-100 group transition-all text-left min-h-[240px] hover-lift">
+                <div class="p-5 rounded-3xl bg-blue-500 text-white group-hover:scale-110 transition-transform shadow-xl shadow-blue-500/20 w-fit"><i data-lucide="map-pin" size="32"></i></div>
+                <div>
+                    <h3 class="font-display font-black text-stone-900 text-2xl tracking-tighter mb-2 uppercase">Nous Trouver</h3>
+                    <p class="text-stone-400 font-medium text-sm">Retrouvez-nous à Draria, Alger.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Floating Cart Button -->
+    <button id="floatingCart" onclick="openCartModal()" class="hidden fixed bottom-24 right-6 z-[105] bg-orange-600 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 group overflow-hidden animate-fade-in-up active-scale">
+        <div class="relative">
+            <i data-lucide="shopping-cart" size="24"></i>
+            <span id="cartBadge" class="absolute -top-2 -right-2 bg-white text-orange-600 text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </div>
+        <span id="cartTotalText" class="font-display font-bold text-sm pr-2 hidden sm:block">Mon Panier (0 DA)</span>
+    </button>
+
+    <!-- Mobile Sticky Bar -->
+    <div id="mobileBar" class="hidden fixed bottom-6 left-6 right-6 z-50 md:hidden animate-slide-in-up">
+        <div class="bg-stone-900/90 backdrop-blur-xl p-3 rounded-[2.5rem] shadow-2xl border border-white/10 flex items-center justify-between gap-2">
+            <a href="tel:0782777560" class="flex-1 bg-blue-500 h-14 rounded-full flex items-center justify-center text-white active-scale"><i data-lucide="phone" size="24"></i></a>
+            <a href="https://wa.me/213782777560" target="_blank" class="flex-1 bg-green-500 h-14 rounded-full flex items-center justify-center text-white active-scale"><i data-lucide="message-circle" size="24"></i></a>
+            <a href="https://maps.google.com?q=Route+de+Chwayin+Draria" target="_blank" class="flex-1 bg-stone-800 h-14 rounded-full flex items-center justify-center text-white active-scale"><i data-lucide="map-pin" size="24"></i></a>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="hidden fixed inset-0 z-[100] bg-stone-50 overflow-y-auto animate-fade-in">
+        <div class="sticky top-0 z-20 bg-white/80 backdrop-blur-xl border-b border-stone-100 px-4 py-4 flex items-center justify-between shadow-sm">
+            <h2 class="font-display text-2xl font-black text-stone-900">Le Menu</h2>
+            <button onclick="closeMenuModal()" class="p-2 bg-stone-100 rounded-full text-stone-600 hover:bg-stone-200 transition-colors">
+                <i data-lucide="x" size="24"></i>
+            </button>
+        </div>
+        <div class="sticky top-[72px] z-10 bg-white/50 backdrop-blur-md border-b border-stone-100 px-2 py-3 flex gap-2 overflow-x-auto no-scrollbar" id="menuTabs">
+            <!-- Tabs injected by JS -->
+        </div>
+        <div class="max-w-3xl mx-auto px-2 py-6 pb-24" id="menuContent">
+            <!-- Menu items injected by JS -->
+        </div>
+    </div>
+
+    <!-- Size Selection Modal -->
+    <div id="sizeModal" class="hidden fixed inset-0 z-[120] modal-backdrop flex items-center justify-center p-4 animate-fade-in">
+        <div class="bg-white w-full max-w-xs rounded-[2.5rem] overflow-hidden shadow-2xl animate-scale-in">
+            <div class="p-6 text-center">
+                <h3 id="sizeModalTitle" class="font-display text-xl font-black text-stone-900 mb-2">Item Name</h3>
+                <p class="text-stone-400 text-xs font-bold uppercase tracking-widest mb-6">Choisir la taille</p>
+                <div id="sizeOptions" class="space-y-3">
+                    <!-- Options injected by JS -->
+                </div>
+                <button onclick="closeSizeModal()" class="mt-6 text-stone-400 font-bold text-xs uppercase tracking-widest hover:text-stone-600 transition-colors">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="hidden fixed inset-0 z-[110] modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
+        <div class="bg-white w-full max-w-lg rounded-t-[40px] sm:rounded-[40px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-slide-in-up">
+            <div class="p-6 border-b border-stone-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-orange-100 text-orange-600 rounded-2xl"><i data-lucide="shopping-cart" size="24"></i></div>
+                    <h2 class="font-display text-2xl font-black text-stone-900">Mon Panier</h2>
+                </div>
+                <button onclick="closeCartModal()" class="p-2 bg-stone-100 rounded-full text-stone-600"><i data-lucide="x" size="24"></i></button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6" id="cartItemsContainer">
+                <!-- Cart items injected by JS -->
+            </div>
+            <div id="cartFooter" class="hidden p-6 bg-stone-50 border-t border-stone-100">
+                <!-- Footer injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data ---
+        const MENU_DATA = {
+            nos_pizzas: {
+                base_tomate: [
+                    { nom: "Marguerita", prix_L: 450, prix_XL: 800, description: "Sauce tomate, mozzarella, olives" },
+                    { nom: "Thon", prix_L: 600, prix_XL: 1100, description: "Sauce tomate, mozzarella, thon, olives" },
+                    { nom: "Poulet", prix_L: 600, prix_XL: 1100, description: "Sauce tomate, mozzarella, poulet mariné, olives" },
+                    { nom: "Végie", prix_L: 600, prix_XL: 1100, description: "Sauce tomate, mozzarella, poivrons, oignons, champignons, maïs" },
+                    { nom: "Oriental", prix_L: 650, prix_XL: 1200, description: "Sauce tomate, mozzarella, merguez, œuf, olives" },
+                    { nom: "BBQ", prix_L: 700, prix_XL: 1300, description: "Sauce tomate, mozzarella, viande hachée, sauce BBQ" },
+                    { nom: "3 Fromages", prix_L: 750, prix_XL: 1400, description: "Sauce tomate, mozzarella, emmental, chèvre" },
+                    { nom: "Forestière", prix_L: 750, prix_XL: 1400, description: "Sauce tomate, mozzarella, champignons, poulet, crème" }
+                ],
+                base_creme: [
+                    { nom: "Tartiflette", prix_L: 750, prix_XL: 1400, description: "Crème, mozzarella, pommes de terre, lardons, reblochon" },
+                    { nom: "Boisée", prix_L: 850, prix_XL: 1600, description: "Crème, mozzarella, poulet, champignons, sauce gruyère" },
+                    { nom: "Boursin", prix_L: 850, prix_XL: 1600, description: "Crème, mozzarella, viande hachée, boursin" },
+                    { nom: "Raclette", prix_L: 850, prix_XL: 1700, description: "Crème, mozzarella, jambon, pommes de terre, fromage raclette" },
+                    { nom: "L'Artisanale", prix_L: 900, prix_XL: 1800, description: "Crème, mozzarella, poulet, viande hachée, œuf, poivrons" },
+                    { nom: "Saumon", prix_L: 1100, prix_XL: 2100, description: "Crème, mozzarella, saumon fumé, citron, aneth" }
+                ]
+            },
+            nos_naans: [
+                { nom: "Classique", prix: 550, description: "Escalope dinde, sauce gruyère, cheddar, salade, tomate, frites" },
+                { nom: "Thaï", prix: 600, description: "Poulet mariné, poivrons, oignons, sauce thaï" },
+                { nom: "Forestier", prix: 650, description: "Poulet, champignons, sauce gruyère" },
+                { nom: "Crousty", prix: 750, description: "Poulet croustillant, cheddar, sauce algérienne" },
+                { nom: "Boursin", prix: 650, description: "Viande hachée, boursin, sauce gruyère" },
+                { nom: "Oriental", prix: 700, description: "Merguez, œuf, poivrons, oignons" },
+                { nom: "Raclette", prix: 800, description: "Steak, fromage raclette, jambon" },
+                { nom: "Beef", prix: 650, description: "Viande hachée, cheddar, oignons grillés" }
+            ],
+            nos_burgers: [
+                { nom: "Cheese", simple: 400, double: 600, triple: 800, description: "Steak, cheddar, cornichons, oignons, ketchup, moutarde" },
+                { nom: "Chicken", prix: 550, description: "Poulet pané, salade, tomate, sauce mayo" },
+                { nom: "Le Duo", prix: 650, description: "Double steak, double cheddar, salade, tomate, sauce maison" },
+                { nom: "Giant", prix: 800, description: "Gros steak, cheddar, salade, oignons, sauce giant" },
+                { nom: "Bap's", prix: 600, description: "Steak, œuf, cheddar, salade, tomate" },
+                { nom: "Fish", prix: 600, description: "Poisson pané, cheddar, sauce tartare" },
+                { nom: "Montagnard", prix: 600, description: "Steak, galette de pomme de terre, fromage raclette, sauce poivre" }
+            ],
+            nos_tacos: [
+                { nom: "Classique", taille_L: 600, taille_XL: 950, description: "Choix de viande, sauce gruyère, frites" },
+                { nom: "Raclette", taille_L: 800, taille_XL: 1100, description: "Choix de viande, fromage raclette, sauce gruyère, frites" },
+                { nom: "Forestier", taille_L: 850, taille_XL: 1200, description: "Poulet, champignons, sauce gruyère, frites" },
+                { nom: "Chicken Beef", taille_L: 900, taille_XL: 1350, description: "Poulet, viande hachée, sauce gruyère, frites" },
+                { nom: "Boursin", taille_L: 700, taille_XL: 1050, description: "Choix de viande, boursin, sauce gruyère, frites" },
+                { nom: "Double Beef Raclette", taille_L: 900, taille_XL: 1350, description: "Double viande hachée, raclette, sauce gruyère, frites" },
+                { nom: "Oriental", taille_L: 700, taille_XL: 1050, description: "Merguez, poivrons, sauce gruyère, frites" },
+                { nom: "Crousty", taille_L: 750, taille_XL: 1100, description: "Poulet croustillant, sauce gruyère, frites" }
+            ],
+            chicken_party: [
+                { nom: "Medium", prix: 2000, contenu: "5 Wings, 5 Tenders, 7 Nuggets, 2 Frites, 1 Bouteille 1L" },
+                { nom: "XXL", prix: 3500, contenu: "10 Wings, 10 Tenders, 14 Nuggets, 4 Frites, 1 Bouteille 1L" }
+            ],
+            menu_kids: {
+                prix: 550,
+                options: "1 Cheese ou 4 Nuggets + Frites + 1 Jus + 1 Compote"
+            }
+        };
+
+        // --- State ---
+        let cart = [];
+        let activeTab = 'all';
+        let orderType = 'takeaway';
+        let customerName = '';
+        let customerPhone = '';
+        let customerAddress = '';
+
+        // --- Initialization ---
+        window.onload = () => {
+            lucide.createIcons();
+            renderTabs();
+            renderMenu();
+            updateCartUI();
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY > 100;
+                document.getElementById('mobileBar').classList.toggle('hidden', !scrolled);
+            });
+        };
+
+        // --- Menu Logic ---
+        const tabs = [
+            { id: "all", label: "Voir tout", icon: "layout-grid" },
+            { id: "pizzas", label: "Pizzas", icon: "pizza" },
+            { id: "burgers", label: "Burgers", icon: "beef" },
+            { id: "naans", label: "Naans", icon: "layers" },
+            { id: "tacos", label: "Tacos", icon: "flame" },
+            { id: "party", label: "Party", icon: "utensils-crossed" },
+            { id: "kids", label: "Kids", icon: "baby" },
+        ];
+
+        function renderTabs() {
+            const container = document.getElementById('menuTabs');
+            container.innerHTML = tabs.map(tab => `
+                <button onclick="setActiveTab('${tab.id}')" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl font-display font-bold text-sm whitespace-nowrap transition-all ${activeTab === tab.id ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/20' : 'bg-white text-stone-500 border border-stone-100 hover:bg-stone-50'}">
+                    <i data-lucide="${tab.icon}" size="16"></i> ${tab.label}
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function setActiveTab(id) {
+            activeTab = id;
+            renderTabs();
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menuContent');
+            let html = '';
+
+            if (activeTab === 'all' || activeTab === 'pizzas') {
+                html += renderSection("Pizzas Base Tomate", MENU_DATA.nos_pizzas.base_tomate, "pizza");
+                html += renderSection("Pizzas Base Crème", MENU_DATA.nos_pizzas.base_creme, "pizza");
+            }
+            if (activeTab === 'all' || activeTab === 'burgers') {
+                html += renderSection("Burgers", MENU_DATA.nos_burgers, "burger");
+            }
+            if (activeTab === 'all' || activeTab === 'naans') {
+                html += renderSection("Naans", MENU_DATA.nos_naans, "naan");
+            }
+            if (activeTab === 'all' || activeTab === 'tacos') {
+                html += renderSection("Tacos", MENU_DATA.nos_tacos, "tacos");
+            }
+            if (activeTab === 'all' || activeTab === 'party') {
+                html += renderSection("Chicken Party", MENU_DATA.chicken_party, "chicken");
+            }
+            if (activeTab === 'all' || activeTab === 'kids') {
+                html += renderSection("Menu Kids", [MENU_DATA.menu_kids], "kids");
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function renderSection(title, items, type) {
+            return `
+                <div class="mb-12">
+                    <h3 class="font-display text-xl font-black text-stone-800 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-orange-500 rounded-full"></span> ${title}
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${items.map(item => renderItem(item, type)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderItem(item, type) {
+            const name = item.nom || "Menu Kids";
+            const desc = item.description || item.contenu || item.options || "";
+            let priceText = "";
+            let sizes = null;
+
+            if (item.prix_L) {
+                sizes = [{ label: "L", price: item.prix_L }, { label: "XL", price: item.prix_XL }];
+                priceText = `Dès ${item.prix_L} DA`;
+            } else if (item.simple) {
+                sizes = [{ label: "Simple", price: item.simple }, { label: "Double", price: item.double }, { label: "Triple", price: item.triple }];
+                priceText = `Dès ${item.simple} DA`;
+            } else if (item.taille_L) {
+                sizes = [{ label: "L", price: item.taille_L }, { label: "XL", price: item.taille_XL }];
+                priceText = `Dès ${item.taille_L} DA`;
+            } else {
+                priceText = `${item.prix} DA`;
+            }
+
+            const image = `https://picsum.photos/seed/${name.replace(/\s/g, '-')}/400/400`;
+
+            return `
+                <div class="bg-white rounded-[2rem] border border-stone-100 shadow-sm overflow-hidden flex flex-col h-full p-2 animate-fade-in-up">
+                    <div class="aspect-square w-full bg-stone-50 rounded-3xl overflow-hidden relative">
+                        <img src="${image}" alt="${name}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-2 flex flex-col flex-1">
+                        <div class="mb-2">
+                            <h4 class="font-display font-bold text-stone-800 text-[15px] leading-tight line-clamp-1">${name}</h4>
+                            <p class="text-[11px] text-stone-400 leading-relaxed line-clamp-2 mt-0.5">${desc}</p>
+                        </div>
+                        <div class="mt-auto flex items-center justify-between">
+                            <span class="font-display font-black text-orange-600 text-[14px]">${priceText}</span>
+                            <button onclick='handleAddItem(${JSON.stringify({ name, sizes, price: item.prix }).replace(/'/g, "&apos;")})' class="w-8 h-8 flex items-center justify-center bg-stone-100 text-stone-600 rounded-xl hover:bg-stone-200 transition-all active-scale">
+                                <i data-lucide="plus" size="16"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Modal Control ---
+        function openMenuModal() { document.getElementById('menuModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeMenuModal() { document.getElementById('menuModal').classList.add('hidden'); document.body.style.overflow = ''; }
+
+        function openSizeModal(item) {
+            document.getElementById('sizeModalTitle').innerText = item.name;
+            const container = document.getElementById('sizeOptions');
+            container.innerHTML = item.sizes.map(s => `
+                <button onclick='addToCart("${item.name}", ${s.price}, "${s.label}"); closeSizeModal();' class="w-full flex items-center justify-between bg-stone-50 hover:bg-orange-600 hover:text-white p-4 rounded-2xl border border-stone-100 transition-all group">
+                    <span class="font-display font-black text-base">${s.label}</span>
+                    <span class="font-display font-bold text-base opacity-60 group-hover:opacity-100">${s.price} DA</span>
+                </button>
+            `).join('');
+            document.getElementById('sizeModal').classList.remove('hidden');
+        }
+        function closeSizeModal() { document.getElementById('sizeModal').classList.add('hidden'); }
+
+        function openCartModal() {
+            renderCart();
+            document.getElementById('cartModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeCartModal() { document.getElementById('cartModal').classList.add('hidden'); document.body.style.overflow = ''; }
+
+        // --- Cart Logic ---
+        function handleAddItem(item) {
+            if (item.sizes && item.sizes.length > 1) {
+                openSizeModal(item);
+            } else if (item.sizes) {
+                addToCart(item.name, item.sizes[0].price, item.sizes[0].label);
+            } else {
+                addToCart(item.name, item.price);
+            }
+        }
+
+        function addToCart(name, price, variant = null) {
+            const id = `${name}-${variant || 'default'}`;
+            const existing = cart.find(i => i.id === id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({ id, name, price, variant, quantity: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateQuantity(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+            }
+            updateCartUI();
+            renderCart();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, i) => sum + i.quantity, 0);
+            const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+            
+            document.getElementById('cartBadge').innerText = count;
+            document.getElementById('cartTotalText').innerText = `Mon Panier (${total} DA)`;
+            document.getElementById('floatingCart').classList.toggle('hidden', count === 0);
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-20 h-20 bg-stone-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="shopping-bag" size="40" class="text-stone-200"></i>
+                        </div>
+                        <p class="text-stone-400 font-medium">Votre panier est vide</p>
+                        <button onclick="closeCartModal()" class="mt-4 text-orange-600 font-bold text-sm">Découvrir le menu</button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                container.innerHTML = `
+                    <div class="space-y-6">
+                        <div class="space-y-4">
+                            ${cart.map(item => `
+                                <div class="flex items-center gap-4 p-4 bg-stone-50 rounded-3xl border border-stone-100">
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-display font-bold text-stone-800 text-base truncate">
+                                            ${item.name} ${item.variant ? `<span class="text-orange-500 ml-1">(${item.variant})</span>` : ''}
+                                        </h4>
+                                        <p class="text-sm font-bold text-stone-400">${item.price} DA</p>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-white px-3 py-2 rounded-2xl border border-stone-100 shadow-sm">
+                                        <button onclick="updateQuantity('${item.id}', -1)" class="text-stone-400 hover:text-orange-600 transition-colors">
+                                            ${item.quantity === 1 ? '<i data-lucide="trash-2" size="16" class="text-red-400"></i>' : '<i data-lucide="minus" size="16"></i>'}
+                                        </button>
+                                        <span class="font-display font-black text-stone-800 text-sm w-4 text-center">${item.quantity}</span>
+                                        <button onclick="updateQuantity('${item.id}', 1)" class="text-stone-400 hover:text-orange-600 transition-colors">
+                                            <i data-lucide="plus" size="16"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="bg-stone-100 p-1 rounded-2xl flex">
+                            <button onclick="setOrderType('takeaway')" id="btnTakeaway" class="flex-1 py-3 rounded-xl font-display font-bold text-xs transition-all ${orderType === 'takeaway' ? 'bg-white text-orange-600 shadow-sm' : 'text-stone-400'}">A emporter</button>
+                            <button onclick="setOrderType('delivery')" id="btnDelivery" class="flex-1 py-3 rounded-xl font-display font-bold text-xs transition-all ${orderType === 'delivery' ? 'bg-white text-orange-600 shadow-sm' : 'text-stone-400'}">Livraison</button>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="relative">
+                                <i data-lucide="user" size="16" class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                                <input type="text" placeholder="Votre nom complet" oninput="customerName = this.value; validateOrder();" value="${customerName}" class="w-full bg-stone-50 border border-stone-100 rounded-2xl py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-orange-500 transition-colors">
+                            </div>
+                            <div class="relative">
+                                <i data-lucide="phone" size="16" class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                                <input type="tel" placeholder="Numéro de téléphone" oninput="customerPhone = this.value; validateOrder();" value="${customerPhone}" class="w-full bg-stone-50 border border-stone-100 rounded-2xl py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-orange-500 transition-colors">
+                            </div>
+                            <div id="addressField" class="${orderType === 'delivery' ? '' : 'hidden'} relative">
+                                <i data-lucide="map-pin" size="16" class="absolute left-4 top-4 text-stone-400"></i>
+                                <textarea placeholder="Adresse complète de livraison" oninput="customerAddress = this.value; validateOrder();" class="w-full bg-stone-50 border border-stone-100 rounded-2xl py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-orange-500 transition-colors h-24 resize-none">${customerAddress}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+                footer.innerHTML = `
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-stone-400 font-bold uppercase tracking-widest text-xs">Total</span>
+                        <span class="font-display text-3xl font-black text-stone-900">${total} DA</span>
+                    </div>
+                    <button id="submitOrder" onclick="sendWhatsApp()" class="w-full h-16 rounded-3xl flex items-center justify-center gap-3 font-display font-bold text-lg shadow-xl transition-all active-scale bg-stone-200 text-stone-400 cursor-not-allowed shadow-none">
+                        <i data-lucide="message-circle" size="24"></i>
+                        <span>Remplir les infos</span>
+                    </button>
+                `;
+                footer.classList.remove('hidden');
+                validateOrder();
+            }
+            lucide.createIcons();
+        }
+
+        function setOrderType(type) {
+            orderType = type;
+            renderCart();
+        }
+
+        function validateOrder() {
+            const isValid = orderType === 'takeaway' 
+                ? customerName.trim() !== '' && customerPhone.trim() !== ''
+                : customerName.trim() !== '' && customerPhone.trim() !== '' && customerAddress.trim() !== '';
+            
+            const btn = document.getElementById('submitOrder');
+            if (btn) {
+                if (isValid) {
+                    btn.classList.remove('bg-stone-200', 'text-stone-400', 'cursor-not-allowed', 'shadow-none');
+                    btn.classList.add('bg-orange-600', 'text-white', 'shadow-orange-600/20');
+                    btn.querySelector('span').innerText = 'Commander via WhatsApp';
+                } else {
+                    btn.classList.add('bg-stone-200', 'text-stone-400', 'cursor-not-allowed', 'shadow-none');
+                    btn.classList.remove('bg-orange-600', 'text-white', 'shadow-orange-600/20');
+                    btn.querySelector('span').innerText = 'Remplir les infos';
+                }
+            }
+        }
+
+        function sendWhatsApp() {
+            const isValid = orderType === 'takeaway' 
+                ? customerName.trim() !== '' && customerPhone.trim() !== ''
+                : customerName.trim() !== '' && customerPhone.trim() !== '' && customerAddress.trim() !== '';
+            
+            if (!isValid) return;
+
+            const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+            const orderText = cart.map(item => `• ${item.quantity}x ${item.name}${item.variant ? ` (${item.variant})` : ''} - ${item.price * item.quantity} DA`).join('\n');
+            const customerInfo = `\n\n*Infos Client :*\n- Nom : ${customerName}\n- Tel : ${customerPhone}${orderType === 'delivery' ? `\n- Adresse : ${customerAddress}` : ''}\n- Type : ${orderType === 'takeaway' ? 'A emporter' : 'Livraison'}`;
+            const message = `Bonjour L'Artisanale ! Je souhaite passer une commande :\n\n${orderText}\n\nTotal: ${total} DA${customerInfo}`;
+            
+            window.open(`https://wa.me/213782777560?text=${encodeURIComponent(message)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
